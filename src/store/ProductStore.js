@@ -14,19 +14,20 @@ export const useProductStore = () => {
       const data = await response.json();
       setProducts(data);
     } catch (err) {
-      setError("حدث خطأ");
+      setError(err.message || "حدث خطأ"); 
     } finally {
       setLoading(false);
     }
   };
 
-  //   جلب منتج واحد فقط
+  // جلب منتج واحد فقط
   const getProduct = async (id) => {
     try {
       const response = await fetch(`https://fakestoreapi.com/products/${id}`);
       const data = await response.json();
       return data;
     } catch (err) {
+      console.error("Error fetching product:", err); 
       return null;
     }
   };

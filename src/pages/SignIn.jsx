@@ -44,7 +44,7 @@ export default function SignIn() {
       navigate("/home");
 
     } catch (err) {
-      setError("Invalid username or password ❌");
+      setError(err.message || "Invalid username or password ");
     } finally {
       setLoading(false);
     }

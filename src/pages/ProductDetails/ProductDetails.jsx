@@ -4,30 +4,30 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useProductStore } from "../../store/ProductStore";
 
 export default function ProductDetails() {
-  // 1. GET THE PRODUCT ID FROM THE URL
+  
   const { id } = useParams();
   const navigate = useNavigate();
   
-  // 2. GET DATA FROM THE STORE
+  
   const { products, getProduct } = useProductStore();
   
-  // 3. STATE FOR THE PRODUCT AND LOADING
+  
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // 4. LOAD THE PRODUCT WHEN THE PAGE OPENS
+  
   useEffect(() => {
     async function fetchProduct() {
       setLoading(true);
       
-      // Try to find product in the existing list
+      
       const foundProduct = products.find(p => p.id === Number(id));
       
       if (foundProduct) {
-        // Found it! Use it directly
+        
         setProduct(foundProduct);
       } else {
-        // Not found! Get it from the API
+        
         const data = await getProduct(id);
         setProduct(data);
       }
@@ -38,12 +38,12 @@ export default function ProductDetails() {
     fetchProduct();
   }, [id, products, getProduct]);
 
-  // 5. SHOW LOADING MESSAGE
+  
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className="text-center py-10">Loading...</div>;
   }
 
-  // 6. SHOW ERROR IF PRODUCT NOT FOUND
+  
   if (!product) {
     return (
       <div>
