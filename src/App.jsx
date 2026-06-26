@@ -1,13 +1,35 @@
-import './App.css'
+// App.jsx
+import './App.css';
+import SignIn from './pages/SignIn';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import ProtectedRoute from './components/protectedRoute/ProtectedRoute';
+import Navbar from './components/layout/NavBar';
+import Footer from './components/layout/Footer';
+import Home from './pages/HomePage/Home';
+import Products from './pages/ProductsPage/Products';
+import ProductDetails from './pages/ProductDetails/ProductDetails'; 
 
 function App() {
   return (
-    <div className="bg-gray-100 min-h-screen flex items-center justify-center">
-      <h1 className="text-3xl font-bold border-2 text-red-500 border-black p-4 hover:bg-red-500 hover:text-white transition-colors duration-300 ">
-        Hello world!
-      </h1>
-    </div>
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<SignIn />} />
+            <Route path="/login" element={<SignIn />} />
+            
+            <Route element={<ProtectedRoute />}>
+              <Route path="/home" element={<Home />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/product/:id" element={<ProductDetails />} />
+            </Route>
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
-export default App
+export default App;
